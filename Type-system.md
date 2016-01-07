@@ -133,12 +133,13 @@ The run-time type check for `$how_many =~ /\D/` was removed because this is alre
 I left the type `Int` here because I'm thinking to allow those Int argument types to carry magic and with int not. Int being the soft, int the hard type, besides the possibility to being boxed or unboxed, native or not.
 But variables typed as Int are forbidden to carry magic, so it's not really consistent neither.
 
+New compile time errors:
+
     my Int $i = 1;
-    bless \$i, "MyInt";     => compile time type violation (NYI)
+    bless \$i, "MyInt";     => Invalid type Int for bless $i
+    tie $i, "Tie::Scalar";  => Invalid type Int for tie $i
 
-    tie $i, "Tie::Scalar"; => compile time type violation (NYI)
-
-A typical new type error is e.g.:
+Another typical new type errors are e.g.:
 
     ./perl -Ilib -T ext/POSIX/t/sysconf.t
     Type of arg $how_many to Test::More::skip must be Int (not Numeric) at 
