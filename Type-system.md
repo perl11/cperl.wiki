@@ -33,8 +33,9 @@ To type or not?
 
 So a call to skip needs to stringify the $why argument, otherwise you get a compile-time error.
 
-    skip($test->{why}, "not working yet"); will be invalid. 
-    skip("$test->{why}", "not working yet"); is invalid. 
+`skip($test->{why}, "not working yet");` will be invalid. 
+
+`skip("$test->{why}", "not working yet");` is invalid. 
 
 `$name?` should have also been declared as `str $name=undef` instead. 
 This is currently valid code I think, but inconsistent with the current type system. undef is no str type. 
