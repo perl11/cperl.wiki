@@ -3,6 +3,9 @@ and the [latest version](https://github.com/perl11/cperl/blob/featurex/gh16-mult
 
 In the [featurex/gh7-sigs+libs](https://github.com/perl11/cperl/commits/featurex/gh7-sig%2Blibs) branch several libraries are already "modernized", i.e. converted to typed signatures.
 
+Modernization of libraries has the benefit of using the faster signature calling convention. The variables are passed from the stack directly to the pad, the place for lexical variables without being copied to the global @_.
+And you can avoid many costly run-time type checks. Most type violations are already caught at compile-time, with much better error messages. 
+
 See for example the modernization of Test-Simple in [commit 2d39610cb5](https://github.com/perl11/cperl/commit/2d39610cb552b89b1bcac38d56d1e5bfce8ad6bd).
 
 The translation is pretty straightforward:
