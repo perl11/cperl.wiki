@@ -1,7 +1,7 @@
 See the [perltypes](https://github.com/perl11/cperl/blob/master/pod/perltypes.pod) documentation from master, 
 and the [latest version](https://github.com/perl11/cperl/blob/featurex/gh16-multi/pod/perltypes.pod) is usually in the `feature/gh7-signatures` or `featurex/gh16-multi` branch.
 
-In the [featurex/gh7-sigs+libs](https://github.com/perl11/cperl/commits/featurex/gh7-sig%2Blibs) branch several libraries are already "modernized", i.e. converted to typed signatures.
+In the [featurex/gh7-sigs+libs](https://github.com/perl11/cperl/commits/featurex/gh7-sig%2Blibs) branch several libraries are already **"modernized"**, i.e. converted to typed signatures.
 
 Modernization of libraries has the benefit of using the faster signature calling convention. The variables are passed from the stack directly to the pad, the place for lexical variables without being copied to the global @_.
 And you can avoid many costly run-time type checks. Most type violations are already caught at compile-time, with much better error messages. 
