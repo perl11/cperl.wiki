@@ -138,3 +138,14 @@ But variables typed as Int are forbidden to carry magic, so it's not really cons
 
     tie $i, "Tie::Scalar"; => compile time type violation (NYI)
 
+A typical new type error is e.g.:
+
+    ./perl -Ilib -T ext/POSIX/t/sysconf.t
+    Type of arg $how_many to Test::More::skip must be Int (not Numeric) at 
+    ext/POSIX/t/sysconf.t line 86, near "@path_consts;"
+    Type of arg $how_many to Test::More::skip must be Int (not Numeric) at 
+    ext/POSIX/t/sysconf.t line 138, near "@path_consts_fifo)"
+    Type of arg $how_many to Test::More::skip must be Int (not Numeric) at 
+    ext/POSIX/t/sysconf.t line 142, near "@path_consts_fifo)"
+
+The fix is to add int() casts.
