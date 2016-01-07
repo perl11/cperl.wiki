@@ -184,7 +184,7 @@ The fix is to add types (better) or int() casts.
     +         or skip("could not open $fifo ($!)", int(2 * @path_consts_fifo));
 
 
-You will argue correctly that `2 * @path_consts_fifo` is of type int already. The const `2` is of type int, and the arylen also, so the type inferer in one of the ck_ check functions should have already upgraded `mul(int,int)` to `int_mul(int,int)` with a return type of int. But this is not implemented yet.
+You will argue correctly that `2 * @path_consts_fifo` is of type int already. The const `2` is of type int, and the arylen also, so the type inferer in one of the ck_ check functions should have already upgraded `mul(int,int):Numeric` to `i_mul(Int,Int):Int` or even `int_mul(int,int):int`. But this is not implemented yet.
 
 I planned to release this earlier, late 2015, but I will spend more time fixing goto sigs (tailcalls), 
 and those simple type inference and checks to be useful. The run-time int() has some costs, which will away with the type inference.
