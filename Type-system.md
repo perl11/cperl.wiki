@@ -134,7 +134,7 @@ I left the type `Int` here because I'm thinking to allow those Int argument type
 But variables typed as Int are forbidden to carry magic, so it's not really consistent neither.
 
     my Int $i = 1;
-    bless $i, "MyInt";     => compile time type violation (NYI)
+    bless \$i, "MyInt";     => compile time type violation (NYI)
 
     tie $i, "Tie::Scalar"; => compile time type violation (NYI)
 
