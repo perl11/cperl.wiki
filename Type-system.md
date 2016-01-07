@@ -95,4 +95,41 @@ int() promotes the Scalar type of $test->{_planned} to Int, which is acceptable 
 If you want to pass the type checker for expressions you also need to use int(), as for example
 in `skip "bla", int(2*keys %hash);`
 
+You could also weaken the type of skip(.., int) to skip(..., Numeric) so that you can avoid the new `int()` cast.
+But look the the whole function:
+
+    sub skip ( str $why, Int $how_many = 0) {
+        my $tb = Test::More->builder;
+    
+        unless ($how_many) {
+            # $how_many can only be avoided when no_plan is in use.
+            _carp "skip() needs to know \$how_many tests are in the block"
+              unless $tb->has_plan eq 'no_plan';
+            $how_many = 1;
+        }
+    
+        #if ($how_many and $how_many =~ /\D/ ) {
+        #    _carp
+        #      "skip() was passed a non-numeric number of tests.  Did you get the arguments backwards?";
+        #    $how_many = 1;
+        #}
+    
+        for( 1 .. $how_many ) {
+            $tb->skip($why);
+        }
+    
+        no warnings 'exiting';
+        last SKIP;
+    }
+
+The run-time type check for $how_many =~ /\D/ can be removed because this is already done at compile-time.
+`for( 1 .. $how_many )` only accepts int, so using the `int()` cast before is perfectly fine. With overflow to NV the loop will be wrong, and int can even be typed as `uint` as it needs to be > 1.
+
+I left the type `Int` here because I'm thinking to allow those Int argument types to carry magic and with int not. Int being the soft, int the hard type, besides the possibility to being boxed or unboxed, native or not.
+But variables typed as Int are forbidden to carry magic, so it's not really consistent neither.
+
+    my Int $i = 1;
+    bless $i, "MyInt";     => compile time type violation
+
+    tie $i, "Tie::Scalar"; => compile time type violation
 
