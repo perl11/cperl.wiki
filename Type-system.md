@@ -149,6 +149,7 @@ A typical new type error is e.g.:
     ext/POSIX/t/sysconf.t line 142, near "@path_consts_fifo)"
 
 The fix is to add types (better) or int() casts.
+
     --- ext/POSIX/t/sysconf.t
     +++ ext/POSIX/t/sysconf.t
     @@ -83,7 +83,7 @@ sub _check_and_report {
