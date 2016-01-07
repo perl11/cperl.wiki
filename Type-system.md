@@ -46,8 +46,8 @@ int vs Int vs Numeric
 ---------------------
 
 The type `int` cannot overflow to a float, a number. This is just as under `use integer`. Arithmetic ops with int 
-are much faster than with generic numbers of type Numeric. E.g. the generic `add` op is 50 lines of c code, which calculates the sum twice and checks both args for UV, IV or NV, and the for possible overflow. The optimized `Int` variant for add where both arguments are int is one line, and 10x faster.
-
+are much faster than with generic numbers of type Numeric. 
+E.g. the generic `add` op is 50 lines of c code, which calculates the sum twice and checks both args for UV, IV or NV, and the for possible overflow. The optimized `Int` variant for add where both arguments are int is one line, and 10x faster.
 The optimized int variant where both arguments are unboxed, true native ints, is 20x faster, as the value needs not be extracted from the SV head, the result needs not be changed to an SvIV, it is just a single word.
 
 
