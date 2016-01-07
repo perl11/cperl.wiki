@@ -127,7 +127,7 @@ But look the the whole function:
         last SKIP;
     }
 
-The run-time type check for $how_many =~ /\D/ can be removed because this is already done at compile-time.
+The run-time type check for `$how_many =~ /\D/` was removed because this is already done at compile-time.
 `for( 1 .. $how_many )` only accepts int, so using the `int()` cast before is perfectly fine. With overflow to NV the loop will be wrong, and int can even be typed as `uint` as it needs to be > 1.
 
 I left the type `Int` here because I'm thinking to allow those Int argument types to carry magic and with int not. Int being the soft, int the hard type, besides the possibility to being boxed or unboxed, native or not.
