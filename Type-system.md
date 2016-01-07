@@ -18,12 +18,12 @@ The `?` suffix from perl6 denotes an optional argument. If left out in the call,
 Now to the types
 ----------------
 
-   -sub skip {
-   -    my( $self, $why, $name ) = @_;
-   -    $why ||= '';
-   -    $name = '' unless defined $name;
-   +sub skip ( $self, str $why='', $name? ) {
-        $self->_unoverload_str( \$why );
+    -sub skip {
+    -    my( $self, $why, $name ) = @_;
+    -    $why ||= '';
+    -    $name = '' unless defined $name;
+    +sub skip ( $self, str $why='', $name? ) {
+         $self->_unoverload_str( \$why );
 
 `$why` is declared with the `str` coretype. `str` is the unboxed variant of the perl5-level boxed `Str` type, same as in Perl6. That means the compiler accepts only strings, not other scalars, and only strings which are known to the compiler at compile-time. Those strings will then be optimized to fast unboxed variants if possible or not, as the compiler sees fit.
 
