@@ -26,14 +26,15 @@ To type or not?
     +sub skip ( $self, str $why='', $name? ) {
          $self->_unoverload_str( \$why );
 
-`$why` is declared with the `str` coretype. `str` is the unboxed variant of the perl5-level boxed `Str` type, same as in Perl6. That means the compiler accepts only strings, not other scalars, and only strings which are known to the compiler at compile-time. Those strings will then be optimized to fast unboxed variants if possible or not, as the compiler sees fit.
+`$why` is declared with the `str` coretype. `str` is the unboxed variant of the perl5-level boxed `Str` type, same as in Perl6. That means the compiler accepts only strings, not other scalars, and only strings which are known to the compiler at compile-time. Those strings will then be optimized to fast unboxed variants if possible or not, as the compiler sees fit. Note that there's no `Uni` type yet as in perl6 for utf8 strings. Str accepts currently all strings, and str needs to be a simple ASCIIZ string without embedded \0, when being upgraded to a native type.
 
-A call to skip needs to stringify the $why argument, otherwise you get a compile-time error.
+So a call to skip needs to stringify the $why argument, otherwise you get a compile-time error.
 
     skip($test->{why}, "not working yet"); will be invalid. 
     skip("$test->{why}", "not working yet"); is invalid. 
 
-`$name?` should have also been declared as `str $name=undef` instead. This is currently valid code I think, but inconsistent with the current type system. undef is no str type. 
+`$name?` should have also been declared as `str $name=undef` instead. 
+This is currently valid code I think, but inconsistent with the current type system. undef is no str type. 
 It really should be `str? $name?`, `str?` denoting str or the Undef type.
 
 
@@ -76,3 +77,22 @@ So we have to fix several wrong type usages of this skip, as seen below.
     +            skip "$test->{skip_reason}", $planned if $test->{skip};
 
 We need to stringify the $why argument, and type the $planned number to int to bypass the type checker.
+The old $planned was of type Scalar, with a better type inferencer $planned could have been promoted to Numeric, because the += op returns Numeric.
+
+
+Or another needed typing for this call:
+
+    --- cpan/Test-Harness/t/prove.t
+    +++ cpan/Test-Harness/t/prove.t
+    @@ -1483,7 +1483,7 @@ for my $test (@SCHEDULE) {
+
+         SKIP:
+         {
+    -        skip $test->{skip_reason}, $test->{_planned} if $test->{skip};
+    +        skip "$test->{skip_reason}", int($test->{_planned}) if $test->{skip};
+
+int() promotes the Scalar type of $test->{_planned} to Int, which is acceptable for skip(str, int).
+If you want to pass the type checker for expressions you also need to use int(), as for example
+in `skip "bla", int(2*keys %hash);`
+
+
