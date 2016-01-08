@@ -39,7 +39,7 @@ So a call to skip needs to stringify the $why argument, otherwise you get a comp
 
 **Open problem:** `$name?` should have also been declared as `str $name=undef` instead. 
 This is currently valid code I think, but inconsistent with the current type system. undef is no str type. 
-It really should be `str? $name?`, `str?` denoting str or the Undef type.
+It really should be `str? $name?`, `str?` denoting str or the Undef type. `str|Undef`
 
 
 int vs Int vs Numeric
